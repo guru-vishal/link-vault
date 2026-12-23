@@ -55,6 +55,18 @@ vi.mock("./pages/Tags", () => ({
   default: () => <h1>Tags Page</h1>,
 }));
 
+vi.mock("./pages/NotFound", () => ({
+  default: () => <h1>404 Not Found Page</h1>,
+}));
+
+vi.mock("./pages/Forbidden", () => ({
+  default: () => <h1>403 Forbidden Page</h1>,
+}));
+
+vi.mock("./pages/Unauthorized", () => ({
+  default: () => <h1>401 Unauthorized Page</h1>,
+}));
+
 vi.mock("./components/layout/AppLayout", () => ({
   default: () => (
     <div>
@@ -164,6 +176,30 @@ describe("App routing integration", () => {
 
     expect(
       screen.getByRole("heading", { name: "Login Page" }),
+    ).toBeInTheDocument();
+  });
+
+  it("should render NotFound page for unknown routes", () => {
+    renderApp("/some/missing/page");
+
+    expect(
+      screen.getByRole("heading", { name: "404 Not Found Page" }),
+    ).toBeInTheDocument();
+  });
+
+  it("should render Forbidden page for /forbidden", () => {
+    renderApp("/forbidden");
+
+    expect(
+      screen.getByRole("heading", { name: "403 Forbidden Page" }),
+    ).toBeInTheDocument();
+  });
+
+  it("should render Unauthorized page for /unauthorized", () => {
+    renderApp("/unauthorized");
+
+    expect(
+      screen.getByRole("heading", { name: "401 Unauthorized Page" }),
     ).toBeInTheDocument();
   });
 });

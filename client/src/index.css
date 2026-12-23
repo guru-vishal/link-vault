@@ -291,6 +291,48 @@
   animation: lv-modal-scale 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+.lv-key-sway {
+  transform-origin: 50% 18%;
+  animation: lv-sway 3.8s ease-in-out infinite;
+}
+
+.lv-radar-ring {
+  animation: lv-radar 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.lv-spin-slow {
+  animation: lv-spin-slow-kf 10s linear infinite;
+}
+
+@keyframes lv-spin-slow-kf {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes lv-sway {
+  0%, 100% {
+    transform: rotate(-7deg) translateY(0);
+  }
+  50% {
+    transform: rotate(7deg) translateY(-4px);
+  }
+}
+
+@keyframes lv-radar {
+  0% {
+    opacity: 0.55;
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.65);
+  }
+}
+
 @keyframes lv-toast-slide {
   from {
     opacity: 0;
@@ -505,7 +547,10 @@
   .lv-toast-in,
   .lv-toast-progress,
   .lv-backdrop-in,
-  .lv-modal-pop {
+  .lv-modal-pop,
+  .lv-key-sway,
+  .lv-radar-ring,
+  .lv-spin-slow {
     animation: none !important;
   }
 
