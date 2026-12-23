@@ -2,7 +2,7 @@ import { Tag } from "lucide-react";
 
 const TopTags = ({ tags = [] }) => {
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+    <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm">
       <div className="mb-5 flex items-center gap-2">
         <Tag size={19} className="text-indigo-600" />
         <h3 className="text-lg font-semibold text-slate-900">

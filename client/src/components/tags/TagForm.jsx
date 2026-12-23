@@ -55,8 +55,8 @@ const TagForm = ({ tag, onSubmit, onClose }) => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-      <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-4 backdrop-blur-xs">
+      <div className="lv-card-enter w-full max-w-md rounded-2xl border border-slate-200/80 bg-white p-6 shadow-2xl">
         <div className="mb-6 flex items-center justify-between">
           <h2 className="text-xl font-bold text-slate-800">
             {tag ? "Edit Tag" : "Create Tag"}
@@ -155,7 +155,7 @@ const TagForm = ({ tag, onSubmit, onClose }) => {
             <button
               type="submit"
               disabled={loading}
-              className="rounded-lg bg-indigo-600 px-5 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-60"
+              className="rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-indigo-500/20 transition hover:from-indigo-500 hover:to-violet-500 disabled:opacity-60"
             >
               {loading
                 ? "Saving..."

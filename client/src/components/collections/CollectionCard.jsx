@@ -21,9 +21,9 @@ const CollectionCard = ({
     collection.bookmarkCount ?? collection.bookmarksCount ?? 0;
 
   return (
-    <article className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition hover:shadow-md">
+    <article className="lv-card-lift lv-fade-up group rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
       <div className="mb-4 flex items-start justify-between">
-        <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
+        <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-50 to-violet-50 text-indigo-600 ring-1 ring-indigo-100/80 transition duration-300 group-hover:scale-110 group-hover:-rotate-3">
           <Folder size={23} />
         </div>
 
@@ -51,7 +51,7 @@ const CollectionCard = ({
         {bookmarkCount} bookmark(s)
       </p>
 
-      <div className="mt-5 border-t pt-4">
+      <div className="mt-5 border-t border-slate-100 pt-4">
         <div className="mb-4">
           <label className="mb-2 block text-xs font-medium text-slate-500">
             Collection visibility
@@ -62,7 +62,7 @@ const CollectionCard = ({
             onChange={(event) =>
               onVisibilityChange(collection._id, event.target.value)
             }
-            className="w-full rounded-lg border p-2 text-sm outline-none focus:border-indigo-500"
+            className="w-full rounded-xl border border-slate-200 bg-white p-2.5 text-sm outline-none transition focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10"
           >
             <option value="private">Private</option>
             <option value="public">Public</option>

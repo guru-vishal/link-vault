@@ -5,10 +5,10 @@ const TagCard = ({ tag, onEdit, onDelete, onViewBookmarks }) => {
   const color = tag.color || "#64748b";
 
   return (
-    <article className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition hover:shadow-md">
+    <article className="lv-card-lift lv-fade-up group rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
       <div className="mb-4 flex items-center justify-between">
         <div
-          className="flex h-11 w-11 items-center justify-center rounded-xl"
+          className="flex h-11 w-11 items-center justify-center rounded-xl transition duration-300 group-hover:scale-110 group-hover:-rotate-3"
           style={{
             color,
             backgroundColor: `${color}20`,
@@ -33,7 +33,7 @@ const TagCard = ({ tag, onEdit, onDelete, onViewBookmarks }) => {
         {count} bookmark(s)
       </div>
 
-      <div className="mt-5 flex items-center justify-between border-t pt-4">
+      <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4">
         <button
           onClick={() => onViewBookmarks(tag)}
           className="text-sm font-medium text-indigo-600 hover:text-indigo-800"

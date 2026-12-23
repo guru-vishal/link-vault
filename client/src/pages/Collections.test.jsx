@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import Collections from "./Collections";
+import { ToastProvider } from "../context/ToastContext";
 
 import {
   getCollections,
@@ -200,18 +201,22 @@ describe("Collections page", () => {
   it("should cancel collection deletion when confirmation is rejected", async () => {
     const user = userEvent.setup();
 
-    window.confirm.mockReturnValueOnce(false);
-
     render(<Collections />);
 
     await screen.findByText("Development Resources");
 
     await user.click(screen.getByRole("button", { name: "Delete collection" }));
 
-    expect(window.confirm).toHaveBeenCalledWith(
-      "Delete this collection? Its bookmarks will remain in your account but will no longer belong to this collection.",
-    );
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        "Delete this collection? Its bookmarks will remain in your account but will no longer belong to this collection.",
+      ),
+    ).toBeInTheDocument();
 
+    await user.click(screen.getByRole("button", { name: "Cancel" }));
+
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     expect(deleteCollection).not.toHaveBeenCalled();
   });
 
@@ -223,6 +228,9 @@ describe("Collections page", () => {
     await screen.findByText("Development Resources");
 
     await user.click(screen.getByRole("button", { name: "Delete collection" }));
+
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Delete" }));
 
     await waitFor(() => {
       expect(deleteCollection).toHaveBeenCalledWith("collection-1");
@@ -270,7 +278,11 @@ describe("Collections page", () => {
       },
     });
 
-    render(<Collections />);
+    render(
+      <ToastProvider>
+        <Collections />
+      </ToastProvider>,
+    );
 
     await screen.findByText("Development Resources");
 
@@ -282,7 +294,9 @@ describe("Collections page", () => {
       );
     });
 
-    expect(window.alert).toHaveBeenCalledWith("Public collection link copied!");
+    expect(
+      await screen.findByText("Public collection link copied!"),
+    ).toBeInTheDocument();
   });
 
   it("should refresh the collection list", async () => {

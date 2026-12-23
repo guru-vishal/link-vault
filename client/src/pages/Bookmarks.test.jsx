@@ -315,9 +315,14 @@ describe("Bookmarks page", () => {
       await screen.findByRole("button", { name: "Delete React Documentation" }),
     );
 
-    expect(window.confirm).toHaveBeenCalledWith(
-      "Are you sure you want to permanently delete this bookmark?",
-    );
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        "Are you sure you want to permanently delete this bookmark?",
+      ),
+    ).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "Delete" }));
 
     await waitFor(() => {
       expect(mocks.deleteBookmark).toHaveBeenCalledWith("bookmark-123");
@@ -326,7 +331,6 @@ describe("Bookmarks page", () => {
 
   it("should not delete a bookmark when confirmation is cancelled", async () => {
     const user = userEvent.setup();
-    window.confirm.mockReturnValue(false);
 
     setup();
 
@@ -334,6 +338,11 @@ describe("Bookmarks page", () => {
       await screen.findByRole("button", { name: "Delete React Documentation" }),
     );
 
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "Cancel" }));
+
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     expect(mocks.deleteBookmark).not.toHaveBeenCalled();
   });
 

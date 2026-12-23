@@ -11,6 +11,8 @@ import {
 
 import TagCard from "../components/tags/TagCard";
 import TagForm from "../components/tags/TagForm";
+import ConfirmModal from "../components/ui/ConfirmModal";
+import { useToast } from "../context/ToastContext";
 
 const Tags = () => {
   const [tags, setTags] = useState([]);
@@ -21,8 +23,11 @@ const Tags = () => {
 
   const [formOpen, setFormOpen] = useState(false);
   const [editingTag, setEditingTag] = useState(null);
+  const [deleteTargetId, setDeleteTargetId] = useState(null);
+  const [deleting, setDeleting] = useState(false);
 
   const navigate = useNavigate();
+  const toast = useToast();
 
   const loadTags = useCallback(async () => {
     try {
@@ -47,8 +52,10 @@ const Tags = () => {
   const handleSave = async (formData) => {
     if (editingTag) {
       await updateTag(editingTag._id, formData);
+      toast.success("Tag updated successfully.");
     } else {
       await createTag(formData);
+      toast.success("Tag created successfully.");
     }
 
     setEditingTag(null);
@@ -60,20 +67,25 @@ const Tags = () => {
     setFormOpen(true);
   };
 
-  const handleDelete = async (id) => {
-    const confirmed = window.confirm(
-      "Delete this tag? It will also be removed from associated bookmarks."
-    );
+  const handleDelete = (id) => {
+    setDeleteTargetId(id);
+  };
 
-    if (!confirmed) return;
+  const confirmDelete = async () => {
+    if (!deleteTargetId) return;
 
     try {
-      await deleteTag(id);
+      setDeleting(true);
+      await deleteTag(deleteTargetId);
+      setDeleteTargetId(null);
+      toast.success("Tag deleted successfully.");
       await loadTags();
     } catch (err) {
-      setError(
-        err.response?.data?.message || "Unable to delete tag."
-      );
+      const message = err.response?.data?.message || "Unable to delete tag.";
+      setError(message);
+      toast.error(message);
+    } finally {
+      setDeleting(false);
     }
   };
 
@@ -96,15 +108,15 @@ const Tags = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 px-4 py-6 sm:px-6 lg:px-8">
+    <div className="min-h-screen px-4 py-8 sm:px-6 lg:px-10">
       <div className="mx-auto max-w-7xl">
         <div className="mb-7 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold text-slate-800">
+            <h1 className="text-3xl font-bold tracking-tight text-slate-900">
               My Tags
             </h1>
 
-            <p className="mt-1 text-sm text-slate-500">
+            <p className="mt-1.5 text-sm text-slate-500">
               Categorize and discover your saved resources.
             </p>
           </div>
@@ -112,15 +124,15 @@ const Tags = () => {
           <div className="flex gap-2">
             <button
               onClick={loadTags}
-              className="rounded-lg border bg-white p-3 text-slate-600 hover:bg-slate-100"
+              className="group rounded-xl border border-slate-200 bg-white p-2.5 text-slate-600 shadow-sm transition hover:border-indigo-200 hover:bg-indigo-50/40 hover:text-indigo-700"
               title="Refresh tags"
             >
-              <RefreshCw size={18} />
+              <RefreshCw size={18} className="transition-transform duration-500 group-hover:rotate-180" />
             </button>
 
             <button
               onClick={openCreateForm}
-              className="flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-3 text-sm font-semibold text-white hover:bg-indigo-700"
+              className="lv-btn-shine flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 px-4 py-2.5 text-sm font-semibold text-white shadow-md shadow-indigo-500/25 transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-violet-500/30"
             >
               <Plus size={18} />
               New Tag
@@ -131,14 +143,14 @@ const Tags = () => {
         <div className="relative mb-6 max-w-md">
           <Search
             size={18}
-            className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
+            className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"
           />
 
           <input
             value={search}
             onChange={(event) => setSearch(event.target.value)}
             placeholder="Search tags..."
-            className="w-full rounded-lg border bg-white py-3 pl-10 pr-4 outline-none focus:border-indigo-500"
+            className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-10 pr-4 text-sm shadow-xs outline-none transition focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10"
           />
         </div>
 
@@ -155,7 +167,7 @@ const Tags = () => {
           </div>
         ) : filteredTags.length === 0 ? (
           <div className="flex min-h-72 flex-col items-center justify-center rounded-xl border border-dashed bg-white p-8 text-center">
-            <Hash size={45} className="mb-4 text-slate-300" />
+            <Hash size={45} className="lv-icon-float mb-4 text-indigo-300" />
 
             <h2 className="text-lg font-semibold text-slate-700">
               {search ? "No matching tags" : "No tags yet"}
@@ -182,7 +194,7 @@ const Tags = () => {
               {filteredTags.length} tag(s)
             </p>
 
-            <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
+            <div className="lv-stagger grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
               {filteredTags.map((tag) => (
                 <TagCard
                   key={tag._id}
@@ -204,6 +216,20 @@ const Tags = () => {
           onClose={closeForm}
         />
       )}
+
+      <ConfirmModal
+        open={Boolean(deleteTargetId)}
+        title="Delete tag?"
+        message="Delete this tag? It will also be removed from associated bookmarks."
+        confirmLabel="Delete"
+        cancelLabel="Cancel"
+        variant="danger"
+        loading={deleting}
+        onConfirm={confirmDelete}
+        onCancel={() => {
+          if (!deleting) setDeleteTargetId(null);
+        }}
+      />
     </div>
   );
 };

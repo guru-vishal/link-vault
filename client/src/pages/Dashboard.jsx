@@ -132,7 +132,7 @@ const Dashboard = () => {
   ];
 
   return (
-    <main className="min-h-screen bg-slate-50 px-4 py-8 sm:px-6 lg:px-10">
+    <main className="min-h-screen px-4 py-8 sm:px-6 lg:px-10">
       <div className="mx-auto max-w-7xl">
         {/* Header */}
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
@@ -148,33 +148,33 @@ const Dashboard = () => {
 
           <button
             onClick={fetchDashboard}
-            className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 shadow-sm hover:bg-slate-50"
+            className="group inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 shadow-sm transition hover:border-indigo-200 hover:bg-indigo-50/40 hover:text-indigo-700"
           >
-            <RefreshCw size={16} />
+            <RefreshCw size={16} className="transition-transform duration-500 group-hover:rotate-180" />
             Refresh
           </button>
         </div>
 
         {/* Statistics */}
-        <section className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+        <section className="lv-stagger grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
           {statCards.map((card) => (
             <StatCard key={card.title} {...card} />
           ))}
         </section>
 
         {/* Secondary statistic */}
-        <div className="mt-5">
-          <div className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <div className="rounded-xl bg-amber-50 p-3 text-amber-600">
+        <div className="lv-fade-up mt-5" style={{ "--lv-delay": "220ms" }}>
+          <div className="lv-card-lift flex items-center gap-4 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
+            <div className="rounded-xl bg-amber-50 p-3 text-amber-600 ring-1 ring-amber-100">
               <Archive size={21} />
             </div>
 
             <div>
-              <p className="text-sm text-slate-500">
+              <p className="text-sm font-medium text-slate-500">
                 Archived Bookmarks
               </p>
 
-              <p className="text-2xl font-bold text-slate-900">
+              <p className="text-2xl font-bold tracking-tight text-slate-900">
                 {statistics.archivedBookmarks ?? 0}
               </p>
             </div>
@@ -182,13 +182,13 @@ const Dashboard = () => {
         </div>
 
         {/* Charts */}
-        <section className="mt-8 grid gap-6 lg:grid-cols-2">
+        <section className="lv-fade-up mt-8 grid gap-6 lg:grid-cols-2" style={{ "--lv-delay": "300ms" }}>
           <ReadingStatusChart data={readingStatus} />
           <ActivityChart data={activity} />
         </section>
 
         {/* Top lists */}
-        <section className="mt-8 grid gap-6 lg:grid-cols-2">
+        <section className="lv-fade-up mt-8 grid gap-6 lg:grid-cols-2" style={{ "--lv-delay": "380ms" }}>
           <TopTags tags={tags} />
           <TopCollections collections={collections} />
         </section>

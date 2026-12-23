@@ -13,7 +13,7 @@ const ReadingStatusChart = ({ data = [] }) => {
   const total = data.reduce((sum, item) => sum + item.count, 0);
 
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+    <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm">
       <div className="mb-5">
         <h3 className="text-lg font-semibold text-slate-900">
           Reading Progress

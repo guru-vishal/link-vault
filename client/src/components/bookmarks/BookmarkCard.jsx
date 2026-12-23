@@ -26,7 +26,7 @@ const BookmarkCard = ({
     })();
 
   return (
-    <article className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition hover:shadow-md">
+    <article className="lv-card-lift lv-fade-up group rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
       <div className="mb-3 flex items-start justify-between gap-3">
         <div className="min-w-0">
           <h3 className="truncate font-semibold text-slate-800">
@@ -42,7 +42,7 @@ const BookmarkCard = ({
           onClick={() => onFavorite(bookmark._id)}
           title={bookmark.isFavorite ? "Remove favorite" : "Add favorite"}
           aria-label="Toggle favorite"
-          className="shrink-0"
+          className="shrink-0 rounded-lg p-1 transition duration-200 hover:scale-125 hover:bg-amber-50 active:scale-95"
         >
           <Star
             size={20}
@@ -95,7 +95,7 @@ const BookmarkCard = ({
         </select>
       </div>
 
-      <div className="flex items-center justify-between border-t pt-3">
+      <div className="flex items-center justify-between border-t border-slate-100 pt-3.5">
         <a
           href={bookmark.url}
           target="_blank"

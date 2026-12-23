@@ -27,18 +27,18 @@ const BookmarkFilters = ({
   };
 
   return (
-    <div className="space-y-4 rounded-xl border bg-white p-4">
+    <div className="space-y-4 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
       <div className="relative">
         <Search
           size={18}
-          className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
+          className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"
         />
 
         <input
           value={filters.search}
           onChange={(event) => updateFilter("search", event.target.value)}
           placeholder="Search bookmarks..."
-          className="w-full rounded-lg border py-3 pl-10 pr-4 outline-none focus:border-indigo-500"
+          className="w-full rounded-xl border border-slate-200 bg-slate-50/70 py-2.5 pl-10 pr-4 text-sm outline-none transition focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-500/10"
         />
       </div>
 
@@ -46,7 +46,7 @@ const BookmarkFilters = ({
         <select
           value={filters.collection}
           onChange={(event) => updateFilter("collection", event.target.value)}
-          className="rounded-lg border p-3 text-sm"
+          className="rounded-xl border border-slate-200 bg-white p-2.5 text-sm outline-none transition focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10"
         >
           <option value="">All collections</option>
           {collections.map((collection) => (
@@ -59,7 +59,7 @@ const BookmarkFilters = ({
         <select
           value={filters.tag}
           onChange={(event) => updateFilter("tag", event.target.value)}
-          className="rounded-lg border p-3 text-sm"
+          className="rounded-xl border border-slate-200 bg-white p-2.5 text-sm outline-none transition focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10"
         >
           <option value="">All tags</option>
           {tags.map((tag) => (
@@ -74,7 +74,7 @@ const BookmarkFilters = ({
           onChange={(event) =>
             updateFilter("readingStatus", event.target.value)
           }
-          className="rounded-lg border p-3 text-sm"
+          className="rounded-xl border border-slate-200 bg-white p-2.5 text-sm outline-none transition focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10"
         >
           <option value="">All reading statuses</option>
           <option value="Unread">Unread</option>
@@ -85,7 +85,7 @@ const BookmarkFilters = ({
         <select
           value={filters.isFavorite}
           onChange={(event) => updateFilter("isFavorite", event.target.value)}
-          className="rounded-lg border p-3 text-sm"
+          className="rounded-xl border border-slate-200 bg-white p-2.5 text-sm outline-none transition focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10"
         >
           <option value="">All bookmarks</option>
           <option value="true">Favorites</option>

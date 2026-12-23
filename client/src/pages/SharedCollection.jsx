@@ -57,21 +57,35 @@ const SharedCollection = () => {
   const bookmarks = collection.bookmarks || [];
 
   return (
-    <div className="min-h-screen bg-slate-50 px-4 py-10 sm:px-8">
-      <div className="mx-auto max-w-6xl">
-        <div className="mb-8 rounded-2xl bg-white p-8 shadow-sm">
-          <div className="mb-3 flex items-center gap-3 text-indigo-600">
-            <Folder size={28} />
-            <span className="text-sm font-semibold">Shared Collection</span>
+    <div className="lv-auth-bg min-h-screen px-4 py-12 sm:px-8">
+      <div
+        className="lv-blob -left-24 -top-24 h-96 w-96 bg-indigo-400/40"
+        aria-hidden="true"
+      />
+      <div
+        className="lv-blob lv-blob-slow -bottom-24 -right-24 h-96 w-96 bg-sky-300/40"
+        style={{ animationDelay: "-7s" }}
+        aria-hidden="true"
+      />
+      <div className="relative z-10 mx-auto max-w-6xl">
+        <div className="lv-card-enter mb-8 overflow-hidden rounded-3xl border border-white/85 bg-white/90 shadow-xl shadow-indigo-500/10 backdrop-blur-xl">
+          <div className="lv-gradient-flow h-1.5 w-full" />
+          <div className="p-8">
+            <div className="mb-3 flex items-center gap-3 text-indigo-600">
+              <div className="rounded-xl bg-indigo-50 p-2">
+                <Folder size={24} />
+              </div>
+              <span className="text-sm font-semibold">Shared Collection</span>
+            </div>
+
+            <h1 className="text-3xl font-bold tracking-tight text-slate-900">
+              {collection.name}
+            </h1>
+
+            <p className="mt-3 text-slate-500">
+              {collection.description || "Explore this collection of resources."}
+            </p>
           </div>
-
-          <h1 className="text-3xl font-bold text-slate-800">
-            {collection.name}
-          </h1>
-
-          <p className="mt-3 text-slate-500">
-            {collection.description || "Explore this collection of resources."}
-          </p>
         </div>
 
         {bookmarks.length === 0 ? (
@@ -79,11 +93,11 @@ const SharedCollection = () => {
             This collection has no bookmarks yet.
           </div>
         ) : (
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
+          <div className="lv-stagger grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
             {bookmarks.map((bookmark) => (
               <article
                 key={bookmark._id}
-                className="rounded-xl border bg-white p-5 shadow-sm"
+                className="lv-card-lift lv-fade-up rounded-2xl border border-slate-200/80 bg-white/95 p-5 shadow-sm backdrop-blur-xs"
               >
                 <h2 className="font-semibold text-slate-800">
                   {bookmark.title}
