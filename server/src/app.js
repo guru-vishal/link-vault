@@ -18,7 +18,13 @@ import notFound from "./middleware/notFound.js";
 import errorHandler from "./middleware/errorHandler.js";
 import csrfProtection from "./middleware/csrfProtection.js";
 
+import rateLimitKeyGenerator from "./utils/rateLimitKeyGenerator.js";
+
+import { connectDatabase } from "./config/database.js";
+
 const app = express();
+
+app.set("trust proxy", 1);
 
 // Only allow local frontend origins during development.
 const allowedOrigins = new Set([
@@ -49,19 +55,16 @@ app.use(
   }),
 );
 
-// Request parsing
-app.use(express.json({ limit: "10kb" }));
-app.use(express.urlencoded({ extended: true, limit: "10kb" }));
-app.use(cookieParser());
-
-app.use("/api", csrfProtection);
-
 // General API rate limiting
 const apiLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   limit: 100,
   standardHeaders: "draft-8",
   legacyHeaders: false,
+  keyGenerator: rateLimitKeyGenerator,
+  validate: {
+    forwardedHeader: false,
+  },
   message: {
     success: false,
     message: "Too many requests. Please try again later.",
@@ -70,6 +73,27 @@ const apiLimiter = rateLimit({
 });
 
 app.use("/api", apiLimiter);
+
+// Request parsing
+app.use(express.json({ limit: "10kb" }));
+app.use(express.urlencoded({ extended: true, limit: "10kb" }));
+app.use(cookieParser());
+
+app.use("/api", csrfProtection);
+
+// Ensure MongoDB is connected before handling API requests.
+app.use("/api", async (req, res, next) => {
+  try {
+    await connectDatabase();
+    next();
+  } catch {
+    return res.status(503).json({
+      success: false,
+      message: "Database temporarily unavailable.",
+      data: null,
+    });
+  }
+});
 
 // API routes
 app.use("/api/health", healthRoutes);

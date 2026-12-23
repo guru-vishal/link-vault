@@ -1,19 +1,39 @@
 import mongoose from "mongoose";
 import { env } from "./env.js";
 
-export const connectDatabase = async () => {
-  try {
-    mongoose.set("strictQuery", true);
+let connectionPromise = null;
 
-    await mongoose.connect(env.MONGODB_URI, {
+export const connectDatabase = async () => {
+  if (mongoose.connection.readyState === 1) {
+    return mongoose.connection;
+  }
+
+  if (connectionPromise) {
+    return connectionPromise;
+  }
+
+  mongoose.set("strictQuery", true);
+
+  connectionPromise = mongoose
+    .connect(env.MONGODB_URI, {
       serverSelectionTimeoutMS: 10000,
+    })
+    .then(() => {
+      console.log(
+        `MongoDB connected successfully: ${mongoose.connection.name}`
+      );
+
+      return mongoose.connection;
+    })
+    .catch((error) => {
+      connectionPromise = null;
+
+      console.error("MongoDB connection failed:", error.name);
+
+      throw error;
     });
 
-    console.log(`MongoDB connected successfully: ${mongoose.connection.name}`);
-  } catch (error) {
-    console.error("MongoDB connection failed:", error.message);
-    throw error;
-  }
+  return connectionPromise;
 };
 
 export const disconnectDatabase = async () => {
@@ -22,8 +42,11 @@ export const disconnectDatabase = async () => {
       await mongoose.disconnect();
       console.log("MongoDB disconnected successfully");
     }
+
+    connectionPromise = null;
   } catch (error) {
-    console.error("MongoDB connection failed:", error.name);
+    connectionPromise = null;
+    console.error("MongoDB disconnection failed:", error.name);
     throw error;
   }
 };

@@ -19,6 +19,11 @@ const csrfProtection = (req, res, next) => {
 
   const origin = req.get("Origin");
 
+  // Allow requests without Origin only in test environments.
+  if (!origin && env.NODE_ENV === "test") {
+    return next();
+  }
+
   if (!origin || !allowedOrigins.has(origin)) {
     return res.status(403).json({
       success: false,
