@@ -3,6 +3,10 @@ import { env } from "./env.js";
 
 let connectionPromise = null;
 
+mongoose.connection.on("disconnected", () => {
+  connectionPromise = null;
+});
+
 export const connectDatabase = async () => {
   if (mongoose.connection.readyState === 1) {
     return mongoose.connection;
@@ -20,7 +24,7 @@ export const connectDatabase = async () => {
     })
     .then(() => {
       console.log(
-        `MongoDB connected successfully: ${mongoose.connection.name}`
+        `MongoDB connected successfully: ${mongoose.connection.name}`,
       );
 
       return mongoose.connection;

@@ -7,9 +7,6 @@ const authRateLimiter = rateLimit({
   standardHeaders: "draft-8",
   legacyHeaders: false,
   keyGenerator: rateLimitKeyGenerator,
-  validate: {
-    forwardedHeader: false,
-  },
   message: {
     success: false,
     message: "Too many authentication attempts. Please try again later.",

@@ -62,9 +62,6 @@ const apiLimiter = rateLimit({
   standardHeaders: "draft-8",
   legacyHeaders: false,
   keyGenerator: rateLimitKeyGenerator,
-  validate: {
-    forwardedHeader: false,
-  },
   message: {
     success: false,
     message: "Too many requests. Please try again later.",
