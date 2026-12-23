@@ -7,6 +7,7 @@ import {
   Eye,
   EyeOff,
   Folder,
+  Globe,
   Loader2,
   LockKeyhole,
   Mail,
@@ -317,12 +318,22 @@ const Register = () => {
           </div>
         </div>
 
-        <p
-          className="lv-fade-up mt-6 text-center text-xs font-medium text-slate-500/80"
+        <div
+          className="lv-fade-up mt-6 flex flex-col items-center gap-2 text-center"
           style={{ "--lv-delay": "480ms" }}
         >
-          Organize bookmarks, collections &amp; tags in one calm workspace.
-        </p>
+          <Link
+            to="/shared"
+            className="inline-flex items-center gap-1.5 rounded-full border border-indigo-200/70 bg-white/75 px-3.5 py-1.5 text-xs font-semibold text-indigo-700 shadow-xs backdrop-blur-md transition hover:-translate-y-0.5 hover:bg-white hover:shadow-md"
+          >
+            <Globe size={13} />
+            Explore Shared Collections
+            <ArrowRight size={13} />
+          </Link>
+          <p className="text-xs font-medium text-slate-500/80">
+            Organize bookmarks, collections &amp; tags in one calm workspace.
+          </p>
+        </div>
       </div>
     </div>
   );

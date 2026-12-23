@@ -1,6 +1,27 @@
 import {
   getPublicCollectionByShareId,
+  listPublicCollections,
 } from "../services/publicCollection.service.js";
+
+export const getPublicCollections = async (req, res, next) => {
+  try {
+    const result = await listPublicCollections({
+      search: req.query.search,
+      page: req.query.page,
+      limit: req.query.limit,
+    });
+
+    res.set("Cache-Control", "no-store");
+
+    return res.status(200).json({
+      success: true,
+      message: "Public collections retrieved successfully",
+      data: result,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
 
 export const getPublicCollection = async (req, res, next) => {
   try {

@@ -3,6 +3,7 @@ import {
   LayoutDashboard,
   Bookmark,
   Folder,
+  Globe,
   Tags,
   LogOut,
   Menu,
@@ -17,6 +18,7 @@ const navigation = [
   { name: "Dashboard", path: "/dashboard", icon: LayoutDashboard },
   { name: "Bookmarks", path: "/bookmarks", icon: Bookmark },
   { name: "Collections", path: "/collections", icon: Folder },
+  { name: "Shared Collections", path: "/shared-collections", icon: Globe },
   { name: "Tags", path: "/tags", icon: Tags },
 ];
 

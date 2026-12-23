@@ -32,3 +32,8 @@ export const updateCollectionVisibility = async (id, visibility) => {
 
   return response.data.data;
 };
+
+export const getPublicCollections = async (params = {}) => {
+  const response = await api.get("/public/collections", { params });
+  return response.data.data;
+};

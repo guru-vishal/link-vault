@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import {
   Folder,
   Pencil,
@@ -71,13 +72,23 @@ const CollectionCard = ({
 
         <div className="flex items-center justify-between">
           {isPublic && collection.shareId ? (
-            <button
-              onClick={() => onCopyLink(collection.shareId)}
-              className="flex items-center gap-1 text-sm font-medium text-indigo-600 hover:text-indigo-800"
-            >
-              <Copy size={15} />
-              Copy link
-            </button>
+            <div className="flex items-center gap-3">
+              <button
+                onClick={() => onCopyLink(collection.shareId)}
+                className="flex items-center gap-1 text-sm font-medium text-indigo-600 hover:text-indigo-800"
+              >
+                <Copy size={15} />
+                Copy link
+              </button>
+
+              <Link
+                to={`/shared-collections/${encodeURIComponent(collection.shareId)}`}
+                className="flex items-center gap-1 text-sm font-medium text-slate-500 hover:text-indigo-600"
+              >
+                Open
+                <ExternalLink size={14} />
+              </Link>
+            </div>
           ) : (
             <span className="text-xs text-slate-400">
               Only you can access this collection.

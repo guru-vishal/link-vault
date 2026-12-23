@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { MemoryRouter } from "react-router-dom";
 import Collections from "./Collections";
 import { ToastProvider } from "../context/ToastContext";
 
@@ -244,7 +245,11 @@ describe("Collections page", () => {
   it("should update collection visibility", async () => {
     const user = userEvent.setup();
 
-    render(<Collections />);
+    render(
+      <MemoryRouter>
+        <Collections />
+      </MemoryRouter>,
+    );
 
     await screen.findByText("Development Resources");
 
@@ -279,9 +284,11 @@ describe("Collections page", () => {
     });
 
     render(
-      <ToastProvider>
-        <Collections />
-      </ToastProvider>,
+      <MemoryRouter>
+        <ToastProvider>
+          <Collections />
+        </ToastProvider>
+      </MemoryRouter>,
     );
 
     await screen.findByText("Development Resources");

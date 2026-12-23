@@ -43,6 +43,14 @@ vi.mock("./pages/SharedCollection", () => ({
   default: () => <h1>Public Shared Collection</h1>,
 }));
 
+vi.mock("./pages/SharedCollections", () => ({
+  default: ({ embedded }) => (
+    <h1>
+      {embedded ? "Embedded Shared Collections" : "Public Shared Collections"}
+    </h1>
+  ),
+}));
+
 vi.mock("./pages/Tags", () => ({
   default: () => <h1>Tags Page</h1>,
 }));
@@ -85,6 +93,29 @@ describe("App routing integration", () => {
     ).toBeInTheDocument();
 
     expect(screen.queryByText("Login Page")).not.toBeInTheDocument();
+  });
+
+  it("should allow unauthenticated users to browse the shared collections directory", () => {
+    renderApp("/shared");
+
+    expect(
+      screen.getByRole("heading", {
+        name: "Public Shared Collections",
+      }),
+    ).toBeInTheDocument();
+  });
+
+  it("should show embedded shared collections inside the app layout for authenticated users", () => {
+    renderApp("/shared-collections", {
+      user: { _id: "user123", name: "Test User" },
+    });
+
+    expect(
+      screen.getByRole("heading", {
+        name: "Embedded Shared Collections",
+      }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Application Layout")).toBeInTheDocument();
   });
 
   it("should protect the dashboard route", () => {

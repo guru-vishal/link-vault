@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { MemoryRouter } from "react-router-dom";
 
 import CollectionCard from "./CollectionCard";
 import CollectionForm from "./CollectionForm";
@@ -26,13 +27,15 @@ describe("CollectionCard", () => {
 
   const renderCard = (overrides = {}) =>
     render(
-      <CollectionCard
-        collection={{ ...sampleCollection, ...overrides }}
-        onEdit={onEdit}
-        onDelete={onDelete}
-        onVisibilityChange={onVisibilityChange}
-        onCopyLink={onCopyLink}
-      />,
+      <MemoryRouter>
+        <CollectionCard
+          collection={{ ...sampleCollection, ...overrides }}
+          onEdit={onEdit}
+          onDelete={onDelete}
+          onVisibilityChange={onVisibilityChange}
+          onCopyLink={onCopyLink}
+        />
+      </MemoryRouter>,
     );
 
   it("should display collection details", () => {
